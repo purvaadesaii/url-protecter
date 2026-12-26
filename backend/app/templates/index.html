@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1ff">
+  <title>CTI Defender | URL Threat Intelligence</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <a class="brand" href="/" aria-label="CTI Defender home">CTI DEFENDER</a>
+      <p>REAL TIME THREAT INTELLIGENCE</p>
+    </header>
+
+    <nav class="tabs" aria-label="Dashboard sections">
+      <button class="tab active" type="button" data-tab="scan" aria-selected="true">SCAN</button>
+      <button class="tab" type="button" data-tab="history" aria-selected="false">HISTORY</button>
+    </nav>
+
+    <section class="panel active" data-panel="scan" aria-label="Scan a URL">
+      <section class="scan-card">
+        <form id="scan-form">
+          <label class="sr-only" for="url-input">Website URL</label>
+          <input id="url-input" name="url" type="text" placeholder="Enter a website URL to scan"
+                 autocomplete="url" required>
+          <button type="submit" id="scan-button">SCAN URL</button>
+          <p class="privacy-note">URL structure is analyzed locally. The destination is not opened.</p>
+        </form>
+      </section>
+
+      <section id="result" class="result-card hidden" role="status" aria-live="polite">
+        <div class="result-heading">
+          <span id="result-label" class="result-label">RESULT</span>
+          <span id="result-url" class="result-url"></span>
+        </div>
+        <div class="score-card">
+          <span>RISK SCORE</span>
+          <strong id="result-score">0/100</strong>
+        </div>
+        <p id="result-message" class="result-message"></p>
+        <div class="signals-heading">
+          <h2>LOCAL SIGNAL ANALYSIS</h2>
+          <span>URL structure · no live external feeds</span>
+        </div>
+        <ul id="signal-list" class="signal-list"></ul>
+      </section>
+
+      <p class="disclaimer">Scores are model estimates, not a guarantee of safety.</p>
+    </section>
+
+    <section class="panel history-panel" data-panel="history" aria-label="Scan history" hidden>
+      <section class="history-card">
+        <div class="history-heading">
+          <div><span class="overline">YOUR ACTIVITY</span><h1>Detection history</h1></div>
+          <span class="latest-label">LATEST SCANS</span>
+        </div>
+        <div class="stats">
+          <article><span>Total scans</span><strong id="total-count">—</strong></article>
+          <article><span>Phishing</span><strong id="phishing-count" class="text-phishing">—</strong></article>
+          <article><span>Suspicious</span><strong id="suspicious-count" class="text-suspicious">—</strong></article>
+          <article><span>Safe</span><strong id="safe-count" class="text-safe">—</strong></article>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>URL</th><th>RESULT</th><th>SCORE</th><th>TIME</th></tr></thead>
+            <tbody id="history-body"><tr><td class="empty" colspan="4">Open History to load scans.</td></tr></tbody>
+          </table>
+        </div>
+        <p id="history-note" class="history-note"></p>
+      </section>
+    </section>
+
+    <footer>Created for an educational project <span>CTI DEFENDER · LOCAL DEMO</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+</body>
+</html>

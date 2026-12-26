@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "CTI Defender Phishing URL Detector",
+  "version": "1.0.0",
+  "description": "Check the current page URL with your local CTI Defender detector.",
+  "permissions": ["activeTab"],
+  "host_permissions": ["http://127.0.0.1:5000/*"],
+  "action": {
+    "default_title": "Check this page",
+    "default_popup": "popup/popup.html"
+  }
+}

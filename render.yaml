@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: cti-defender
+    runtime: python
+    plan: free
+    buildCommand: python -m pip install -r backend/requirements.txt && python backend/ml/training/train_model.py
+    startCommand: "cd backend && gunicorn --workers 1 --threads 4 --bind 0.0.0.0:$PORT run:app"
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: MODEL_PATH
+        value: ml/models/url_model.joblib
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_PORT
+        value: "3306"
+      - key: MYSQL_USER
+        sync: false
+      - key: MYSQL_PASSWORD
+        sync: false
+      - key: MYSQL_DATABASE
+        value: phishing_detector

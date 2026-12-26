@@ -1,0 +1,9 @@
+flowchart LR
+    U[Student] --> D[Flask Dashboard]
+    C[Chrome MV3 Popup] -->|POST URL| API[Flask Analyze API]
+    D -->|POST URL| API
+    API --> F[URL Feature Extractor]
+    F --> M[scikit-learn Classifier]
+    M --> API
+    API -->|Save classification and score| DB[(MySQL detections)]
+    D -->|Read metrics and history| API

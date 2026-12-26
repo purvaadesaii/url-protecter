@@ -1,0 +1,6 @@
+backend/.env
+backend/.venv/
+backend/**/__pycache__/
+backend/ml/models/*.joblib
+tests/__pycache__/
+.vscode/

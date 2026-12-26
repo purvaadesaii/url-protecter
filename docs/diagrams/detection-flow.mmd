@@ -1,0 +1,13 @@
+flowchart TD
+    A[URL entered or active tab selected] --> B{HTTP or HTTPS URL?}
+    B -->|No| C[Return validation error]
+    B -->|Yes| D[Extract lexical URL features]
+    D --> E[Classifier estimates phishing probability]
+    E --> F{Apply score thresholds}
+    F -->|0-34| G[Safe]
+    F -->|35-69| H[Suspicious]
+    F -->|70-100| I[Phishing]
+    G --> J[Save result in MySQL]
+    H --> J
+    I --> J
+    J --> K[Display label, score, and history]

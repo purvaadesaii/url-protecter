@@ -7,6 +7,13 @@ Flask, scikit-learn, MySQL, and a Chrome Manifest V3 extension.
 
 ![CTI Defender dashboard screenshot](docs/dashboard-screenshot.png)
 
+### Detection history preview
+
+The history screenshot uses illustrative sample entries, not records from the
+local database.
+
+![CTI Defender detection history screenshot](docs/history-screenshot.png)
+
 > **Educational demo only:** the included model uses a small synthetic,
 > hand-labelled dataset and URL text patterns. It is not a threat-intelligence
 > service, can make mistakes, and must not be used as the sole protection for

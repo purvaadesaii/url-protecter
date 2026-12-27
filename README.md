@@ -3,6 +3,10 @@
 A beginner-friendly BCA final-year project built with HTML, CSS, JavaScript,
 Flask, scikit-learn, MySQL, and a Chrome Manifest V3 extension.
 
+## Dashboard preview
+
+![CTI Defender dashboard screenshot](docs/dashboard-screenshot.png)
+
 > **Educational demo only:** the included model uses a small synthetic,
 > hand-labelled dataset and URL text patterns. It is not a threat-intelligence
 > service, can make mistakes, and must not be used as the sole protection for
